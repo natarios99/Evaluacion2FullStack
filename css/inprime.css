@@ -1,0 +1,67 @@
+:root {
+  --ip-azul-acero: #4A6FA5;
+  --ip-azul-marino: #0D1B2A;
+  --ip-azul-medio: #1B365D;
+  --ip-cian-holo: #38BDF8;
+  --ip-fondo: #F4F7FB;
+  --ip-texto: #1E293B;
+}
+
+body {
+  background-color: var(--ip-fondo);
+  color: var(--ip-texto);
+}
+
+/* Navbar y encabezados */
+.navbar-inprime {
+  background: linear-gradient(90deg, var(--ip-azul-marino) 0%, var(--ip-azul-acero) 100%) !important;
+}
+
+/* Botones principales */
+.btn-inprime {
+  background-color: var(--ip-azul-acero);
+  border-color: var(--ip-azul-acero);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-inprime:hover {
+  background-color: var(--ip-azul-marino);
+  border-color: var(--ip-azul-marino);
+  color: #ffffff;
+}
+
+.btn-outline-inprime {
+  border-color: var(--ip-azul-acero);
+  color: var(--ip-azul-acero);
+  font-weight: 600;
+}
+
+.btn-outline-inprime:hover {
+  background-color: var(--ip-azul-acero);
+  color: #ffffff;
+}
+
+/* Hero Banner con identidad In.Prime */
+.hero-inprime {
+  background: linear-gradient(135deg, var(--ip-azul-marino) 0%, var(--ip-azul-medio) 55%, var(--ip-azul-acero) 100%);
+  color: #ffffff;
+  border-radius: 16px;
+}
+
+.badge-inprime {
+  background-color: rgba(56, 189, 248, 0.18);
+  color: #7DD3FC;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.card-inprime {
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-inprime:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(13, 27, 42, 0.12);
+}

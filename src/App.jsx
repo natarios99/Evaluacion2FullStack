@@ -14,7 +14,7 @@ import VistaCarrito from './vistas/VistaCarrito';
 import PagoExitoso from './vistas/PagoExitoso';
 import PagoError from './vistas/PagoError';
 import Perfil from './vistas/Perfil';
-import '/css/admin.css';
+import '/css/inprime.css';
 
 const URL_API = 'http://localhost:8081/api/v1';
 const GOOGLE_CLIENT_ID = '363954419431-udb0unt0hpmbh00g4qhj9rtu0cbl1a3b.apps.googleusercontent.com';
@@ -126,12 +126,12 @@ export default function Aplicacion() {
         <nav className="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
           <div className="container">
             <button
-              className="navbar-brand btn btn-link text-white fw-bold text-decoration-none"
+              className="navbar-brand btn btn-link text-white fw-bold text-decoration-none d-flex align-items-center gap-2"
               onClick={() => setVistaActual('inicio')}
             >
-              Tienda NATO SPORTS
+              <img src="/logoinprime.jfif" alt="In.Prime" style={{ height: '34px', borderRadius: '6px' }} />
+              In.Prime 3D
             </button>
-
             <button
               className="navbar-toggler"
               type="button"

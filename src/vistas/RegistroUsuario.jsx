@@ -129,7 +129,7 @@ export default function RegistroUsuario({ cambiarVista, onLoginSuccess, URL_API 
               type="text"
               name="nombre"
               className="form-control"
-              placeholder="Ej: Tomás Porras"
+              placeholder="Ej: Juan Pérez"
               value={formulario.nombre}
               onChange={manejarCambio}
               required

@@ -1,18 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import '/css/admin.css';
+import '/css/inprime.css';
 
 const URL_API = 'http://localhost:8081/api/v1';
 
-const CATEGORIAS_DISPONIBLES = [
-  'Calzado',
-  'Fútbol',
-  'Ropa',
-  'Fitness',
-  'Tenis',
-  'Suplementos',
-  'Ciclismo',
-  'Accesorios'
-];
+const CATEGORIAS_DISPONIBLES = ['Figuras', 'Prototipos'];
 
 export default function Admin({ setCurrentView, onProductChange }) {
   const rolUsuario = (localStorage.getItem('rol') || 'CLIENTE').toUpperCase();
@@ -40,7 +31,7 @@ export default function Admin({ setCurrentView, onProductChange }) {
   const [nuevoProducto, setNuevoProducto] = useState({
     nombre: '',
     precio: '',
-    categoria: 'Calzado',
+    categoria: 'Figuras',
     stock: '',
     imagen: ''
   });
@@ -52,7 +43,7 @@ export default function Admin({ setCurrentView, onProductChange }) {
   const [datosEdicion, setDatosEdicion] = useState({
     precio: '',
     stock: '',
-    categoria: 'Calzado'
+    categoria: 'Figuras'
   });
 
   const mostrarMensaje = (texto, tipo = 'success') => {
@@ -149,7 +140,7 @@ export default function Admin({ setCurrentView, onProductChange }) {
           nombre: nuevoProducto.nombre,
           precio: Number(nuevoProducto.precio),
           stock: Number(nuevoProducto.stock),
-          imagen: nuevoProducto.imagen || '/Zapatillasrunning.webp',
+          imagen: nuevoProducto.imagen || '',
           categoria: nuevoProducto.categoria
         })
       });
@@ -287,6 +278,13 @@ export default function Admin({ setCurrentView, onProductChange }) {
             </button>
           )}
           <button
+            className="navbar-brand btn btn-link text-white fw-bold text-decoration-none d-flex align-items-center gap-2"
+            onClick={() => setVistaActual('inicio')}
+          >
+            <img src="/logoinprime.jfif" alt="In.Prime" style={{ height: '34px', borderRadius: '6px' }} />
+            In.Prime 3D
+          </button>
+          <button
             className={`admin-btn-tab ${activeTab === 'productos' ? 'activo' : ''}`}
             onClick={() => setActiveTab('productos')}
           >
@@ -341,7 +339,7 @@ export default function Admin({ setCurrentView, onProductChange }) {
         {esAdmin && activeTab === 'dashboard' && (
           <div>
             <h2>Dashboard</h2>
-            <p style={{ color: '#6c757d' }}>Resumen general de Tienda NATO SPORTS</p>
+            <p style={{ color: '#6c757d' }}>Resumen general de In Prime 3D</p>
 
             <div className="admin-grid-stats">
               <div className="admin-card-stat compras">

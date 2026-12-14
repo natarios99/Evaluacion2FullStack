@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
 import { GoogleLogin } from '@react-oauth/google';
 
-export default function IniciarSesion({ cambiarVista, onLoginSuccess, URL_API = 'http://localhost:8081/api/v1' }) {
+export default function IniciarSesion({
+  cambiarVista,
+  onLoginSuccess,
+  URL_API = 'http://localhost:8081/api/v1'
+}) {
   const [credenciales, setCredenciales] = useState({
     email: '',
     password: ''
