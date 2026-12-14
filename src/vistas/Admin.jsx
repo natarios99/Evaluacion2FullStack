@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import '/css/inprime.css';
+import '/css/admin.css';
 
 const URL_API = 'http://localhost:8081/api/v1';
 

@@ -148,6 +148,7 @@ export default function Aplicacion() {
                     className={`nav-link btn ${vistaActual === 'inicio' ? 'active fw-bold' : ''}`}
                     onClick={() => setVistaActual('inicio')}
                   >
+                    
                     Inicio
                   </button>
                 </li>
@@ -179,15 +180,17 @@ export default function Aplicacion() {
                   </button>
                 </li>
                 {puedeVerPanel && (
-                  <li className="nav-item border-start ps-2 ms-2">
-                    <button
-                      className={`nav-link btn text-warning ${vistaActual === 'admin-productos' ? 'fw-bold' : ''}`}
-                      onClick={() => setVistaActual('admin-productos')}
-                    >
-                      {rolActual === 'ADMIN' ? 'Panel Admin' : 'Panel Vendedor'}
-                    </button>
-                  </li>
-                )}
+                <li className="nav-item border-start ps-2 ms-2">
+                  <button
+                    className={`btn btn-warning btn-sm fw-bold text-dark mt-1 ${
+                      vistaActual === 'admin-productos' ? 'shadow-sm border border-light' : ''
+                    }`}
+                    onClick={() => setVistaActual('admin-productos')}
+                  >
+                    {rolActual === 'ADMIN' ? 'Panel Admin' : 'Panel Vendedor'}
+                  </button>
+                </li>
+              )}
               </ul>
 
               <div className="d-flex gap-2">
@@ -245,9 +248,10 @@ export default function Aplicacion() {
         <main>
           {vistaActual === 'inicio' && (
             <Inicio
-              cambiarVista={setVistaActual}
-              agregarAlCarrito={agregarAlCarrito}
-              verDetalle={verDetalleProducto}
+              productos={productos}
+    cambiarVista={setVistaActual} 
+    agregarAlCarrito={agregarAlCarrito} 
+    verDetalle={verDetalleProducto}
             />
           )}
 
