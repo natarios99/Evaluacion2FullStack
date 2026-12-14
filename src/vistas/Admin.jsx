@@ -281,7 +281,7 @@ export default function Admin({ setCurrentView, onProductChange }) {
             className="navbar-brand btn btn-link text-white fw-bold text-decoration-none d-flex align-items-center gap-2"
             onClick={() => setVistaActual('inicio')}
           >
-            <img src="/logoinprime.jfif" alt="In.Prime" style={{ height: '34px', borderRadius: '6px' }} />
+            <img src="/logoinprime.jpg" alt="In.Prime" style={{ height: '34px', borderRadius: '6px' }} />
             In.Prime 3D
           </button>
           <button

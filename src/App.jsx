@@ -14,7 +14,7 @@ import VistaCarrito from './vistas/VistaCarrito';
 import PagoExitoso from './vistas/PagoExitoso';
 import PagoError from './vistas/PagoError';
 import Perfil from './vistas/Perfil';
-import '/css/inprime.css';
+import '/css/admin.css';
 
 const URL_API = 'http://localhost:8081/api/v1';
 const GOOGLE_CLIENT_ID = '363954419431-udb0unt0hpmbh00g4qhj9rtu0cbl1a3b.apps.googleusercontent.com';
@@ -29,7 +29,10 @@ export default function Aplicacion() {
   const [avisoGlobal, setAvisoGlobal] = useState(null);
 
   const tokenActual = localStorage.getItem('token');
-  const estaAutenticado = Boolean(tokenActual || usuarioActual);
+  const emailGuardado = localStorage.getItem('usuarioEmail');
+  const estaAutenticado = Boolean(
+    (tokenActual && tokenActual !== 'undefined') || emailGuardado || usuarioActual
+  );
   const nombreUsuario = usuarioActual?.nombre || localStorage.getItem('usuarioNombre') || 'Mi Perfil';
   const rolActual = (usuarioActual?.rol || localStorage.getItem('rol') || 'INVITADO').toUpperCase();
   const puedeVerPanel = rolActual === 'ADMIN' || rolActual === 'VENDEDOR';
@@ -53,6 +56,50 @@ export default function Aplicacion() {
 
   useEffect(() => {
     cargarProductosDesdeMySQL();
+  }, []);
+
+  useEffect(() => {
+    const parametros = new URLSearchParams(window.location.search);
+    const resultadoPago = parametros.get('pago');
+    if (!resultadoPago) return;
+
+    window.history.replaceState({}, '', window.location.pathname);
+
+    const guardado = localStorage.getItem('carritoPendiente');
+    localStorage.removeItem('carritoPendiente');
+
+    if (resultadoPago !== 'ok' || !guardado) {
+      setVistaActual('pago-error');
+      return;
+    }
+
+    const registrarBoleta = async () => {
+      try {
+        const respuesta = await fetch(`${URL_API}/boletas`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${localStorage.getItem('token')}`
+          },
+          body: guardado
+        });
+
+        if (respuesta.ok) {
+          const boletaCreada = await respuesta.json();
+          setUltimaBoleta(boletaCreada);
+          setCarrito([]);
+          await cargarProductosDesdeMySQL();
+          setVistaActual('pago-exitoso');
+        } else {
+          setVistaActual('pago-error');
+        }
+      } catch (error) {
+        console.error('Error al registrar la boleta:', error);
+        setVistaActual('pago-error');
+      }
+    };
+
+    registrarBoleta();
   }, []);
 
   const actualizarCantidad = (id, nuevaCantidad) => {
@@ -86,12 +133,11 @@ export default function Aplicacion() {
   };
 
   const cerrarSesion = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('rol');
-    localStorage.removeItem('usuarioNombre');
-    localStorage.removeItem('usuarioEmail');
+    localStorage.clear();
     setUsuarioActual(null);
+    setCarrito([]);
     setVistaActual('inicio');
+    window.location.reload();
   };
 
   const agregarAlCarrito = (producto) => {
@@ -126,12 +172,18 @@ export default function Aplicacion() {
         <nav className="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
           <div className="container">
             <button
-              className="navbar-brand btn btn-link text-white fw-bold text-decoration-none d-flex align-items-center gap-2"
-              onClick={() => setVistaActual('inicio')}
-            >
-              <img src="/logoinprime.jfif" alt="In.Prime" style={{ height: '34px', borderRadius: '6px' }} />
-              In.Prime 3D
-            </button>
+
+       className="navbar-brand btn btn-link text-white fw-bold text-decoration-none d-flex align-items-center gap-2"
+
+       onClick={() => setVistaActual('inicio')}
+
+      >
+
+       <img src="/logoinprime.jpg" alt="In.Prime" style={{ height: '34px', borderRadius: '6px' }} />
+
+       In.Prime 3D
+
+      </button>
             <button
               className="navbar-toggler"
               type="button"
@@ -148,7 +200,6 @@ export default function Aplicacion() {
                     className={`nav-link btn ${vistaActual === 'inicio' ? 'active fw-bold' : ''}`}
                     onClick={() => setVistaActual('inicio')}
                   >
-                    
                     Inicio
                   </button>
                 </li>
@@ -160,9 +211,8 @@ export default function Aplicacion() {
                     Categorías
                   </button>
                 </li>
-                <li className="nav-item">
-                  
-                </li>
+               
+    
                 <li className="nav-item">
                   <button
                     className={`nav-link btn ${vistaActual === 'blogs' ? 'active fw-bold' : ''}`}
@@ -180,20 +230,20 @@ export default function Aplicacion() {
                   </button>
                 </li>
                 {puedeVerPanel && (
-                <li className="nav-item border-start ps-2 ms-2">
-                  <button
-                    className={`btn btn-warning btn-sm fw-bold text-dark mt-1 ${
-                      vistaActual === 'admin-productos' ? 'shadow-sm border border-light' : ''
-                    }`}
-                    onClick={() => setVistaActual('admin-productos')}
-                  >
-                    {rolActual === 'ADMIN' ? 'Panel Admin' : 'Panel Vendedor'}
-                  </button>
-                </li>
-              )}
+                  <li className="nav-item border-start ps-2 ms-2">
+                    <button
+                      className={`btn btn-warning btn-sm fw-bold text-dark mt-1 ${
+                        vistaActual === 'admin-productos' ? 'shadow-sm border border-light' : ''
+                      }`}
+                      onClick={() => setVistaActual('admin-productos')}
+                    >
+                      {rolActual === 'ADMIN' ? 'Panel Admin' : 'Panel Vendedor'}
+                    </button>
+                  </li>
+                )}
               </ul>
 
-              <div className="d-flex gap-2">
+              <div className="d-flex align-items-center gap-2">
                 {!estaAutenticado ? (
                   <>
                     <button
@@ -218,7 +268,7 @@ export default function Aplicacion() {
                       {nombreUsuario}
                     </button>
                     <button className="btn btn-outline-danger btn-sm" onClick={cerrarSesion}>
-                      Salir
+                      Cerrar Sesión
                     </button>
                   </>
                 )}
@@ -248,10 +298,9 @@ export default function Aplicacion() {
         <main>
           {vistaActual === 'inicio' && (
             <Inicio
-              productos={productos}
-    cambiarVista={setVistaActual} 
-    agregarAlCarrito={agregarAlCarrito} 
-    verDetalle={verDetalleProducto}
+              cambiarVista={setVistaActual}
+              agregarAlCarrito={agregarAlCarrito}
+              verDetalle={verDetalleProducto}
             />
           )}
 
@@ -308,11 +357,6 @@ export default function Aplicacion() {
               eliminarDelCarrito={eliminarDelCarrito}
               vaciarCarrito={vaciarCarrito}
               cambiarVista={setVistaActual}
-              URL_API={URL_API}
-              onCompraExitosa={async (boletaCreada) => {
-                setUltimaBoleta(boletaCreada);
-                await cargarProductosDesdeMySQL();
-              }}
             />
           )}
 
@@ -331,7 +375,7 @@ export default function Aplicacion() {
           {vistaActual === 'admin-productos' && puedeVerPanel && (
             <Admin
               setCurrentView={(vista) => {
-                if (!localStorage.getItem('token')) setUsuarioActual(null);
+                if (!localStorage.getItem('usuarioEmail')) setUsuarioActual(null);
                 setVistaActual(vista);
               }}
               onProductChange={cargarProductosDesdeMySQL}
