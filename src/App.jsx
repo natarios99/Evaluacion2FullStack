@@ -160,12 +160,7 @@ export default function Aplicacion() {
                   </button>
                 </li>
                 <li className="nav-item">
-                  <button
-                    className={`nav-link btn ${vistaActual === 'ofertas' ? 'active fw-bold' : ''}`}
-                    onClick={() => setVistaActual('ofertas')}
-                  >
-                    Ofertas
-                  </button>
+                  
                 </li>
                 <li className="nav-item">
                   <button

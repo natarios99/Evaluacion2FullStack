@@ -4,7 +4,7 @@ import '/css/categorias.css';
 export default function Categorias({ productos = [], agregarAlCarrito, verDetalle }) {
   const [categoriaSeleccionada, setCategoriaSeleccionada] = useState('Todas');
 
-  const listaCategorias = ['Todas', 'Calzado', 'Ropa', 'Fútbol', 'Fitness', 'Tenis', 'Suplementos', 'Ciclismo', 'Accesorios'];
+  const listaCategorias = ['Figuras', 'Prototipos', 'Todas'];
 
   const productosFiltrados = categoriaSeleccionada === 'Todas' 
   ? productos 
